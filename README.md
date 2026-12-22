@@ -4,6 +4,22 @@ Claude Code skills for making browser games: build them, make them look good, te
 levels, keep players coming back, and put many games on one website. Each skill is its own plugin, so you install
 only the ones you want.
 
+## Quick start
+
+Inside Claude Code, in any project:
+
+```
+/plugin marketplace add Vijayshreekrishna/Gdev-s-KILLy
+/plugin install art-kit@game-dev-skills
+/plugin install pixi-game-builder@game-dev-skills
+```
+
+Then ask in plain words, for example *"make this game look less flat"* or *"check it on phones"*.
+The repository is private, so sign in to GitHub on the machine first (`gh auth login`, then `gh auth setup-git`).
+
+**[Read the full guide](docs/GUIDE.md)**: requirements, installing all nine, sharing with a team, what to ask each
+skill, every command, updating, troubleshooting and how to change the skills.
+
 | Plugin | What it does |
 |---|---|
 | `pixi-game-builder` | A complete original 2D game in PixiJS + TypeScript from a one-line idea: rules engine, robot player, worlds and levels, first-task tutorials, stars, sound made in code, phone and PC controls. Includes a starter template. |
