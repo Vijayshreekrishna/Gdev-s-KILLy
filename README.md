@@ -17,13 +17,14 @@ Inside Claude Code, in any project:
 Then ask in plain words, for example *"make this game look less flat"* or *"check it on phones"*.
 The repository is private, so sign in to GitHub on the machine first (`gh auth login`, then `gh auth setup-git`).
 
-**[Read the full guide](docs/GUIDE.md)**: requirements, installing all nine, sharing with a team, what to ask each
+**[Read the full guide](docs/GUIDE.md)**: requirements, installing all ten, sharing with a team, what to ask each
 skill, every command, updating, troubleshooting and how to change the skills.
 
 | Plugin | What it does |
 |---|---|
 | `pixi-game-builder` | A complete original 2D game in PixiJS + TypeScript from a one-line idea: rules engine, robot player, worlds and levels, first-task tutorials, stars, sound made in code, phone and PC controls. Includes a starter template. |
 | `art-kit` | Makes a plain 2D game look polished: builds props, people, vehicles, food and floors in 3D (with free CC0 Poly Haven textures and models), renders them once into lit, shaded sprites with a foot point and scale, and gives the game a loader. Works in any 2D engine. |
+| `three-polish` | Makes a 3D (three.js or any WebGL) game look real and run on phones: fixes colour, light, materials and post effects in the right order with free CC0 Poly Haven assets, and measures frame time, draw calls, triangles, textures and download on desktop and phone sizes. |
 | `browser-game-qa` | Plays the game in a headless browser at desktop and six phone/tablet sizes with real touch, keys and mouse; reports overlaps, stuck controls, console errors, with screenshots. Also makes icons and a cover picture. |
 | `game-balance-robots` | Robot players with adjustable skill, and a planner for puzzles, that prove every level can be won and set difficulty from measured win rates. |
 | `game-progression` | Plans the difficulty curve and the hooks (daily challenge, streaks, unlocks), then checks the measured curve level by level. |

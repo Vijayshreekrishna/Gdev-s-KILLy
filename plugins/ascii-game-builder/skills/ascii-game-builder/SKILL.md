@@ -83,6 +83,9 @@ ASCII games that suit each starter. Use it when choosing the idea or when a game
 
 ## 6. Done means checked
 
+- The feel rules in `references/game-feel.md` hold: first action within 3 s, a few words on screen at a time,
+  11-16 px HUD text on phones (the glyph grid itself can be larger), every positional action where the finger touches.
+
 - `npm test` and `npm run build` pass (TypeScript strict); `npm run bot` (arena) or the robot test (grid) shows
   standing still loses, careful play wins sometimes, and difficulty grows.
 - `npx vite preview --port <port>` then `node tools/shots.mjs --url http://localhost:<port>/`: every screen fits

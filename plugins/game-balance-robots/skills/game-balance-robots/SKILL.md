@@ -75,8 +75,31 @@ Things that came up repeatedly:
 - **Pressure:** a resource that runs out (fuel spaced to the tank's range, a timer, hearts) makes upgrades matter.
 - **Snowballing** (an eaten player stays tiny): rank by total progress, not current size, and respawn at half size.
 - **Generated levels that fail:** search for a seed the robot or planner can win and pin it in the level list.
+- **Skill makes no difference** (learner, normal and expert win about the same): the robot is wrong, not the game.
+  Common causes: the aim error is drawn again at every decision, so it averages out (keep one error per target, as a
+  person stays wrong about one thing); the error is smaller than the catch area, so it never misses; the time limit
+  forgets travel or fall time, so luck decides (an expert losing on time by a fraction of a point); dodging checks
+  only where the robot ends up, not the path it crosses. Check that the three columns go up from learner to expert
+  before reading anything else in the table.
 - **Star thresholds and par times:** take them from the normal or expert robot's results (for example par = 1.25 ×
   the expert's time at the expected upgrade level), never from intuition.
+
+### Pace: is it fast enough?
+
+Winnable is not the same as fun: a level can be fair and still bore players with waiting. Have the robot also return
+when things happen, in seconds of game time from the start: `firstAction` (the first moment the player can act),
+`firstReward` (the first catch, hit or point), `longestWait` (the longest stretch with nothing to decide) and `t`
+(round length). `win-table.ts --pace` averages them for the normal robot and marks slow levels:
+
+| Measure | Healthy |
+|---|---|
+| first action | ≤ 3 s |
+| first reward | ≤ 8 s |
+| longest wait | ≤ 2 s (or skippable) |
+| round length | 1-3 min for arcade rounds |
+
+Fix slow pacing in the rules (spawn the first target near, shorten animations, let a tap skip waits), not by
+telling the player to wait. Put the limits in a test so they stay true.
 
 ## 5. Lock it in with tests
 
@@ -85,7 +108,8 @@ Add tests so balance can't silently break:
 - every level: an expert (or the planner) wins at least sometimes; doing nothing never wins;
 - later levels: too hard without upgrades (if the game has them);
 - every first-task tutorial can be completed;
-- same seed, same result.
+- same seed, same result;
+- the pace limits above hold for the first level of every world.
 
 Keep the robot in `tools/` and import it from the tests.
 

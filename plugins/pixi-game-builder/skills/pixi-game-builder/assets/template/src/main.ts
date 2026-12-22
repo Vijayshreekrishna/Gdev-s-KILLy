@@ -4,7 +4,7 @@ import '@fontsource/fredoka/700.css';
 import './kit.css';
 import './style.css';
 import { Application } from 'pixi.js';
-import { LESSONS, LEVELS, PER, WORLDS } from './levels.ts';
+import { LESSONS, LEVELS, NO_DAY, PER, WORLDS, dailyLevel, dayKey, markDaily, streakOn } from './levels.ts';
 import { DT, Game, type Ev, type Level } from './sim.ts';
 import { Stage, icon } from './stage.ts';
 import { Sound } from './audio.ts';
@@ -20,11 +20,11 @@ async function boot() {
   await app.init({ preference: 'webgl', resizeTo: window, background: '#22324a', antialias: true, autoDensity: true, resolution: Math.min(devicePixelRatio || 1, 1.5), autoStart: false, sharedTicker: false });
   $('game').append(app.canvas);
   await document.fonts.load('700 40px Fredoka').catch(() => {});
-  const S = store('my-game', { stars: [] as number[], lessons: [] as number[], music: true, sfx: true }), saved = S.data, save = S.save;
+  const S = store('my-game', { stars: [] as number[], lessons: [] as number[], music: true, sfx: true, day: { ...NO_DAY } }), saved = S.data, save = S.save;
   const sound = new Sound(); sound.sfx = saved.sfx; sound.music = saved.music;
   const stage = new Stage(); stage.calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1; app.stage.addChild(stage.root);
   type State = 'title' | 'map' | 'play' | 'pause' | 'info' | 'win';
-  let state: State = 'title', level = 0, lesson = -1, did: boolean[] = [], g!: Game, acc = 0, busy = false, shownAt = 0, ended = 0, lessonEnd = 0, moved = false, dodged = 0;
+  let state: State = 'title', level = 0, lesson = -1, daily = false, did: boolean[] = [], g!: Game, acc = 0, busy = false, shownAt = 0, ended = 0, lessonEnd = 0, moved = false, dodged = 0;
   addEventListener('pointerdown', () => sound.start(), { capture: true });
   const LAST = LEVELS.length - 1;
   const isOpen = (i: number) => i % PER === 0 || (saved.stars[i - 1] ?? 0) > 0;
@@ -39,9 +39,11 @@ async function boot() {
   }
   async function via(fn: () => void) { if (busy) return; busy = true; $('wipe').classList.add('shut'); await wait(330); fn(); await wait(60); $('wipe').classList.remove('shut'); await wait(260); busy = false; }
   function begin(lv: Level) { $('call').className = ''; g = new Game(lv); stage.set(g); acc = 0; ended = 0; lessonEnd = 0; moved = false; dodged = 0; tasks(); hud(); }
-  const go = (i: number) => void via(() => { level = i; lesson = -1; const w = Math.floor(i / PER); if (i % PER === 0 && !saved.lessons[w]) { lesson = w; did = LESSONS[w].tasks.map(() => false); begin(LESSONS[w].lv); } else begin(LEVELS[i]); show('play'); });
-  const practice = (w: number) => void via(() => { level = w * PER; lesson = w; did = LESSONS[w].tasks.map(() => false); begin(LESSONS[w].lv); show('play'); });
-  const again = () => { if (lesson >= 0) practice(lesson); else go(level); };
+  const go = (i: number) => void via(() => { level = i; lesson = -1; daily = false; const w = Math.floor(i / PER); if (i % PER === 0 && !saved.lessons[w]) { lesson = w; did = LESSONS[w].tasks.map(() => false); begin(LESSONS[w].lv); } else begin(LEVELS[i]); show('play'); });
+  const practice = (w: number) => void via(() => { level = w * PER; lesson = w; daily = false; did = LESSONS[w].tasks.map(() => false); begin(LESSONS[w].lv); show('play'); });
+  /** Today's run: one level a day, the same for everyone; clearing it keeps the streak going. */
+  const playDaily = () => void via(() => { lesson = -1; daily = true; begin(dailyLevel(dayKey())); show('play'); });
+  const again = () => { if (daily) playDaily(); else if (lesson >= 0) practice(lesson); else go(level); };
   const toMap = () => void via(() => { awake(false); lesson = -1; drawMap(); show('map'); });
   function endLesson() { saved.lessons[lesson] = 1; save(); const w = lesson; lesson = -1; go(w * PER); }
   function tasks() {
@@ -59,6 +61,12 @@ async function boot() {
   }
   function result() {
     const won = g.won, st = g.stars(); sound.fx(won ? 'win' : 'lose'); buzz(won ? [40, 60, 90] : 150);
+    if (daily) {
+      const today = dayKey(), kept = won && markDaily(saved.day, today, st), n = saved.day.streak, left = g.lv.goal - g.caught;
+      $('wT').textContent = won ? "Today's run cleared!" : left <= 2 ? 'So close!' : "Today's run"; $('wS').replaceChildren(...(won ? [stars(st)] : []));
+      $('wP').textContent = won ? (kept ? `You missed a day, but we kept your streak. 🔥 ${n} days` : `🔥 ${n}-day streak! A new run tomorrow.`) : `${left} lantern${left === 1 ? '' : 's'} short. One more try?`;
+      $('next').textContent = won ? 'Done' : 'Try again'; $('wRetry').hidden = !won; save(); show('win'); return;
+    }
     if (won) saved.stars[level] = Math.max(saved.stars[level] ?? 0, st);
     $('wT').textContent = won ? (level === LAST ? 'You beat the game!' : 'Level clear!') : 'Out of hearts'; $('wS').replaceChildren(...(won ? [stars(st)] : []));
     $('wP').textContent = `${g.caught} lanterns in ${g.t.toFixed(0)} s.`; $('next').textContent = won ? (level < LAST ? 'Next level' : 'All levels') : 'Try again'; $('wRetry').hidden = !won; save(); show('win');
@@ -84,10 +92,11 @@ async function boot() {
   for (const [id, k] of [['pL', 'l'], ['pR', 'r']] as const) { const b = $(id), ids = new Set<number>(), upd = () => { pads[k] = ids.size > 0; b.classList.toggle('on', ids.size > 0); }; b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch { /* fine */ } ids.add(e.pointerId); aim = null; upd(); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) b.addEventListener(n, (e) => { ids.delete(e.pointerId); upd(); }); b.addEventListener('contextmenu', (e) => e.preventDefault()); }
   // a keyboard press that ends a level must not also skip the result card
   const on = (id: string, fn: () => void) => $(id).addEventListener('click', (e) => { if (e.detail === 0 && id === 'next' && performance.now() - shownAt < 450) return; sound.start(); sound.fx('click'); fn(); });
-  on('play', toMap); on('mapBack', () => void via(() => { home(); show('title'); })); on('resume', () => { void full(); pause(false); }); on('pMap', toMap); on('wMap', toMap); on('pRetry', again); on('wRetry', again); on('bPause', () => pause(true)); on('bInfo', info); on('iClose', () => show('play'));
-  on('next', () => { void full(); if (!g.won) go(level); else if (level < LAST) go(level + 1); else toMap(); });
+  on('play', toMap); on('daily', () => { void full(); playDaily(); }); on('mapBack', () => void via(() => { home(); label(); show('title'); })); on('resume', () => { void full(); pause(false); }); on('pMap', toMap); on('wMap', toMap); on('pRetry', again); on('wRetry', again); on('bPause', () => pause(true)); on('bInfo', info); on('iClose', () => show('play'));
+  on('next', () => { void full(); if (daily) { if (g.won) void via(() => { daily = false; home(); label(); show('title'); }); else playDaily(); } else if (!g.won) go(level); else if (level < LAST) go(level + 1); else toMap(); });
   on('tkSkip', () => { if (lesson >= 0 && state === 'play' && !busy) endLesson(); });
-  const label = () => { $('tMusic').textContent = saved.music ? 'Music on' : 'Music off'; $('tSfx').textContent = saved.sfx ? 'Sounds on' : 'Sounds off'; $('tMusic').classList.toggle('off', !saved.music); $('tSfx').classList.toggle('off', !saved.sfx); $('how').textContent = isTouch() ? 'Slide your finger to move.' : '← → or A D to move, or use the mouse. P pauses.'; keycaps($('keys'), [[['←', '→'], 'move'], [['P'], 'pause'], [['R'], 'restart']]); };
+  const label = () => { $('tMusic').textContent = saved.music ? 'Music on' : 'Music off'; $('tSfx').textContent = saved.sfx ? 'Sounds on' : 'Sounds off'; $('tMusic').classList.toggle('off', !saved.music); $('tSfx').classList.toggle('off', !saved.sfx); $('how').textContent = isTouch() ? 'Slide your finger to move.' : '← → or A D to move, or use the mouse. P pauses.'; keycaps($('keys'), [[['←', '→'], 'move'], [['P'], 'pause'], [['R'], 'restart']]);
+    const today = dayKey(), n = streakOn(saved.day, today); $('daily').textContent = `Today's run${saved.day.last === today ? ' ✓' : ''}${n ? ` · 🔥 ${n}` : ''}`; };
   on('tMusic', () => { saved.music = !saved.music; sound.setMusic(saved.music); save(); label(); }); on('tSfx', () => { saved.sfx = !saved.sfx; sound.sfx = saved.sfx; save(); label(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { forget(); pause(true); sound.pause(true); } else sound.pause(false); });
   if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
@@ -110,7 +119,7 @@ async function boot() {
   function home() { begin({ ...LEVELS[0], lesson: true }); }
   label(); home(); show('title');
   // test hook, development builds only
-  if (import.meta.env.DEV) Object.assign(window, { __game: { get g() { return g; }, get state() { return state; }, get level() { return level; }, get lesson() { return lesson; }, get busy() { return busy; }, saved, go, practice, app, icon, keys } });
+  if (import.meta.env.DEV) Object.assign(window, { __game: { get g() { return g; }, get state() { return state; }, get level() { return level; }, get lesson() { return lesson; }, get busy() { return busy; }, saved, go, practice, daily: playDaily, app, icon, keys } });
   requestAnimationFrame(frame);
   if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 }

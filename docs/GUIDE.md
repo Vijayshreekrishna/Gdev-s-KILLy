@@ -28,12 +28,13 @@ stall"*. Start a new session (or run `/reload-plugins`) if Claude doesn't see a 
 
 ## Install
 
-Add the marketplace once per machine, then install the plugins you want. All nine:
+Add the marketplace once per machine, then install the plugins you want. All ten:
 
 ```
 /plugin marketplace add Vijayshreekrishna/Gdev-s-KILLy
 /plugin install pixi-game-builder@game-dev-skills
 /plugin install art-kit@game-dev-skills
+/plugin install three-polish@game-dev-skills
 /plugin install browser-game-qa@game-dev-skills
 /plugin install game-balance-robots@game-dev-skills
 /plugin install game-progression@game-dev-skills
@@ -82,7 +83,7 @@ A good order for a new game:
 1. **pixi-game-builder** (2D), **endless-runner** (3D) or **ascii-game-builder** (text-mode) to build it.
 2. **game-balance-robots** to prove every level can be won and set the difficulty.
 3. **game-progression** to shape the difficulty curve and add reasons to come back.
-4. **art-kit** to replace plain shapes with polished baked sprites.
+4. **art-kit** (2D) or **three-polish** (3D) to make it look polished.
 5. **browser-game-qa** to check it on phones and desktop before calling it done.
 6. **multi-game-site** to publish it next to your other games.
 
@@ -99,8 +100,10 @@ A good order for a new game:
 like a sliding-block game but about trains"*, *"add a new game to my games repo"*.
 
 What you get: a working project (PixiJS v8 + TypeScript + Vite) with a pure rules engine, a robot player, worlds and
-levels, first-play tutorials, stars, sound and music made in code, keyboard + mouse + touch controls, tests and a
-README. Ideas are made original: same kind of play as a game you name, never its name, characters, art or levels.
+levels, first-play tutorials, stars, "Today's run" (one level a day, the same for everyone, with a streak that
+forgives a missed day), sound and music made in code, keyboard + mouse + touch controls, tests (including pace) and a
+README. Every game is held to the feel rules in `references/game-feel.md`: action within 3 s, a few words on
+screen at a time, 11-16 px text on phones, act where the finger touches. Ideas are made original: same kind of play as a game you name, never its name, characters, art or levels.
 
 The starter script (Claude runs it):
 
@@ -144,11 +147,33 @@ Every bake also makes a contact sheet of all sprites; Claude looks at it before 
 Godot, Unity and others too: load the pictures, set the pivot to `(ax / w, ay / h)` from `art.json` and scale by
 `pixels per metre / ppm`.
 
+### three-polish: a 3D game that looks real and runs on phones
+
+**For:** a three.js (or other WebGL) game that looks flat, plastic, toy-like, washed out or too dark, or that is
+slow, laggy or hot on phones.
+**Ask:** *"my three.js game looks like a demo, make it look real"*, *"the lighting is flat"*, *"it lags on my
+phone"*, *"better textures for the floor and walls"*.
+
+It measures first, then fixes in order: colour and tone mapping, light from a CC0 sky photo plus one shadowed key
+light, photo materials at real-world scale, small details, and light post effects, while keeping a phone budget
+(pixel ratio, draw calls, triangles, texture memory, download).
+
+```bash
+node <plugin>/scripts/probe.mjs http://localhost:5173/ [--start "window.__game.start()"] --out probe-before   # any WebGL page
+node <plugin>/scripts/fetch-polyhaven.mjs --search planks                                                    # find CC0 ids
+node <plugin>/scripts/fetch-polyhaven.mjs --tex wood=weathered_planks --hdri qwantani_night_puresky --model crate=wooden_crate_01
+node <plugin>/scripts/shrink-tex.mjs public/assets [--max 1024]                                               # about 3x smaller
+```
+
+The probe counts WebGL calls directly, so it works for Babylon, PlayCanvas and raw WebGL too. Its frame times come
+from your PC's GPU; the counts are the real phone budget. Needs `npm i -D playwright-core sharp` in the game.
+
 ### browser-game-qa: does it work on phones?
 
 **For:** checking a web game in a real headless browser on a desktop and six phone and tablet sizes, with real
 touch, keys and mouse. Finds screens that don't fit, overlapping buttons, stacked popups, wrong Back buttons, dead
-controls and console errors, with screenshots. Also makes app icons and a cover picture.
+controls and console errors, with screenshots. It also checks what a player has to read on a phone: HUD text over
+20 px or under 11 px, and more than about 30 words on screen during play. Also makes app icons and a cover picture.
 **Ask:** *"check it on mobile"*, *"does this work on phones?"*, *"the buttons overlap on my phone"*, *"make icons
 and a cover for the game"*.
 
@@ -165,7 +190,8 @@ loses, and measure win rates for a learner, a normal player and an expert.
 **Ask:** *"level 7 feels impossible"*, *"are all my levels beatable?"*, *"set the star thresholds"*, *"the levels
 all feel the same"*.
 
-`scripts/win-table.ts` prints a win-rate table for any game that exports `play(level, seed, skill)`.
+`scripts/win-table.ts` prints a win-rate table for any game that exports `play(level, seed, skill)`; with `--pace`
+it also checks the time to the first action (≤ 3 s), the first reward (≤ 8 s) and the longest wait (≤ 2 s).
 
 ### game-progression: difficulty curve and reasons to come back
 

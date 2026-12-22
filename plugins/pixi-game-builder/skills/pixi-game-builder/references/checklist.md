@@ -10,6 +10,12 @@
 - [ ] Stars mean something (win; win well; win perfectly) and are explained in the info card
 - [ ] The player controls everything; nothing plays itself
 
+**Feel** (see game-feel.md)
+- [ ] First action within 3 s of Play, first reward within 8 s, no dead waits (measured with the robot)
+- [ ] A few words on screen at a time during play; no paragraphs outside the info card
+- [ ] HUD text 11-16 px on phones, `text-size-adjust: 100%`; live info readable at a glance
+- [ ] Positional actions happen where the finger touches; thumb buttons say what they do now; every role playable
+
 **PC**
 - [ ] Keyboard works for everything, including menus (arrows, Enter, Esc); P, I, R, F where sensible
 - [ ] Mouse works where it makes sense; on-screen key hints show only what works now

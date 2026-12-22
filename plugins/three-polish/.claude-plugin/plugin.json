@@ -1,0 +1,7 @@
+{
+  "name": "three-polish",
+  "description": "Make a three.js (or other WebGL) browser game look real and run well on phones: renderer, light, PBR materials with CC0 Poly Haven assets, post effects, a phone budget and a probe that measures frame time, draw calls, triangles, textures and download size.",
+  "author": { "name": "game-dev-skills" },
+  "license": "UNLICENSED",
+  "keywords": ["three.js", "webgl", "3d", "graphics", "performance", "mobile", "pbr", "poly haven"]
+}

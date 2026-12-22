@@ -45,7 +45,14 @@ The template's files and what to change:
 | `src/main.ts` | Screens, level map, lessons, pause/info/result, keys, mouse, touch, test hook `window.__game` | Adapt controls and HUD |
 | `src/kit.ts`, `src/kit.css` | Shared helpers: saving, wake lock, fullscreen, vibration, arrow-key menus, level map | Rarely |
 | `src/style.css` | This game's colours, display font and corner shapes | Always: make it look different |
-| `tools/robot.ts`, `test/` | Robot player and tests | Rewrite with the rules |
+| `tools/robot.ts`, `test/` | Robot player (reaction, aim and noticing set by one skill dial) and tests, including pace and the daily run | Rewrite with the rules |
+
+The template already has what every game needs, so keep and adapt these rather than dropping them:
+- **Pace** (`firstReward`, `longestWait` in `sim.ts`) with a test that the first reward comes within 8 s and no
+  wait lasts over 2 s; `win-table.ts --pace` from game-balance-robots prints them per level.
+- **Today's run** (`dailyLevel`, `markDaily`, `streakOn` in `levels.ts`): one seeded level a day, the same for
+  everyone, a streak that forgives one missed day, and tests for both. The title shows "Today's run · 🔥 3".
+- **Phone text**: HUD 16-18 px, `text-size-adjust: 100%`, short task lines, big callouts marked `data-qa-big`.
 
 ## 3. Build in this order
 
@@ -78,13 +85,28 @@ phone input) when you reach that part.
 - Count a press when it happens, not on the next frame (catch the simulation up to the event time).
 - A key press that ends a level must not also skip the result card (ignore keyboard "clicks" for ~450 ms).
 
-## 5. Done means checked
+## 5. Feel: fast, readable, in control
+
+Players judge the game in its first minute on a phone. Read `references/game-feel.md` before building the HUD and
+controls, and hold every game to it:
+
+- **Fast:** the first action within 3 s of Play and the first reward within 8 s; no wait over 2 s with nothing to
+  decide. Measure it with the robot player.
+- **Show, don't tell:** a few words on screen at a time during play; icons, arrows and colour instead of sentences;
+  first tasks teach by doing, one short line at a time.
+- **Readable:** HUD and card text 11-16 px on phones and `text-size-adjust: 100%`; live info at a glance.
+- **In control:** act exactly where the finger touches; round thumb buttons labelled with what they do *now*; no
+  hidden gestures; every role playable (defence as well as attack); juice on every input.
+- **Deep:** each world changes decisions, not just numbers; something to get better at.
+
+## 6. Done means checked
 
 Before reporting back:
 
 - `npm test` passes, `npm run build` passes (TypeScript strict).
 - The browser check passes on desktop and phone sizes with no console errors, and you have looked at screenshots.
 - Each world plays differently (new hazard, mechanic or pressure), and later levels need more skill or upgrades.
+- The feel checklist at the end of `references/game-feel.md` holds, and you have played it at a phone size yourself.
 - The README says how to run it, test it and what each file does.
 
 When you report to the user, say plainly what was tested and what was not (for example "not tried on a real phone"),

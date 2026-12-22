@@ -24,6 +24,9 @@ It starts the game's dev server, then on a 1280×720 desktop and on 360×640, 39
 - presses Back and checks the title comes back;
 - starts the first level and checks the HUD items don't overlap;
 - on touch sizes, flags buttons smaller than 36px and arrow pads that can still be pressed while a card is open;
+- on touch sizes, checks what the player has to read: HUD text over 20px or any text under 11px, more than 30 words
+  on screen during play (80 on the title). Numbers meant to be big (a score, a countdown) opt out with `data-qa-big`.
+  Text drawn inside a canvas is not seen: look at the screenshots for that;
 - opens pause and info and checks they fit and stand alone;
 - records console errors and saves a screenshot of every step.
 
@@ -45,7 +48,8 @@ node ${CLAUDE_PLUGIN_ROOT}/skills/browser-game-qa/scripts/sheet.mjs sheet.jpg 3 
 
 ## Going further: play it for real
 
-Layout checks are not enough for controls. Write a short playwright script per game that plays with real input and
+Layout checks are not enough for controls, and passing them does not mean the game feels right on a phone: play it
+at a phone size and look. Write a short playwright script per game that plays with real input and
 checks the game state through the hook. `references/recipes.md` has working snippets for:
 
 - real keyboard and mouse input (hold keys, click, right click, drag) and checking the result through the hook;
@@ -65,6 +69,9 @@ checks the game state through the hook. `references/recipes.md` has working snip
 | Buttons too small to tap | give them at least 36-40px height on touch (`.touch .btn { min-height: 40px }`) |
 | Pads pressable behind a card | hide the pads whenever the state is not `play` (for example a `.still` class on the HUD) |
 | HUD items overlap | move items for `max-width: 700px` (portrait) and `max-height: 520px` (sideways) |
+| HUD text over 20px | 11-16px on phones; set `html { text-size-adjust: 100%; -webkit-text-size-adjust: 100% }` so phones don't enlarge it; big score digits get `data-qa-big` |
+| text under 11px | raise it to 11px or drop it; if it doesn't fit, it is too much text |
+| too many words during play | replace sentences with icons, arrows, colour and 1-3 word labels; first tasks one short line at a time; rules go in the info card |
 | banner runs off a phone | `width: max-content; max-width: calc(100vw - 32px)` instead of `white-space: nowrap` |
 
 ## Gotchas

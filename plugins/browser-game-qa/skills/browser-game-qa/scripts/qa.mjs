@@ -29,11 +29,26 @@ try {
   const visible = (p) => p.evaluate(() => ['title', 'map', 'pause', 'info', 'win'].concat([...document.querySelectorAll('.pop')].map((e) => e.id)).filter((id, i, a) => a.indexOf(id) === i && document.getElementById(id) && !document.getElementById(id).hidden));
   const fits = (p, sel) => p.evaluate((q) => { const e = document.querySelector(q); if (!e) return 'missing'; const a = e.getBoundingClientRect(), scroller = e.closest('.screen'); const bad = []; if (a.left < -1 || a.right > innerWidth + 1) bad.push('off screen sideways'); if (!scroller && (a.top < -1 || a.bottom > innerHeight + 1)) bad.push('off screen vertically'); if (e.scrollWidth > e.clientWidth + 1) bad.push('content wider than its box'); if (document.documentElement.scrollWidth > innerWidth + 1) bad.push('page scrolls sideways'); return bad.join(', '); }, sel);
   const hudOverlap = (p) => p.evaluate(() => { const els = [...document.querySelectorAll('#hud > *')].filter((e) => !e.hidden && !['call', 'tasks', 'keys', 'tip'].includes(e.id) && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0); const r = els.map((e) => [e.id || e.className, e.getBoundingClientRect()]), o = []; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const a = r[i][1], b = r[j][1]; if (a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2) o.push(`${r[i][0]} / ${r[j][0]}`); } return o; });
+  // what a player has to read: visible text sizes and word count (canvas text is not seen). data-qa-big marks numbers meant to be big.
+  const reading = (p) => p.evaluate(() => {
+    const big = new Set(), small = new Set(); let words = 0; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const t = n.textContent.trim(), e = n.parentElement; if (!t || !e || e.closest('[hidden], script, style, noscript, [aria-hidden="true"]')) continue;
+      const r = e.getBoundingClientRect(), s = getComputedStyle(e); if (r.width < 1 || r.height < 1 || s.visibility === 'hidden' || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+      let o = 1; for (let a = e; a; a = a.parentElement) o *= Number(getComputedStyle(a).opacity); if (o < 0.2) continue;
+      const px = parseFloat(s.fontSize), name = `"${t.slice(0, 18)}" ${Math.round(px)}px`;
+      if (/[\p{L}\p{N}]/u.test(t)) words += t.split(/\s+/).length;
+      if (px > 20.5 && /[\p{L}\p{N}]/u.test(t) && e.closest('#hud') && !e.closest('[data-qa-big]')) big.add(name);
+      if (px < 10.5 && /\p{L}/u.test(t)) small.add(name);
+    }
+    return { big: [...big], small: [...small], words };
+  });
   const idle = (p) => p.waitForFunction(`!${H}.busy`, null, { timeout: 10000 }).catch(() => {});
   const run = async (label, W, Ht, touch) => {
     const { c, p } = await open(W, Ht, touch), bad = (m) => problems.push(`${label}: ${m}`), shot = (n) => p.screenshot({ path: path.join(out, `${label}-${n}.jpg`), type: 'jpeg', quality: 72 });
     const press = async (sel) => { if (touch) await p.tap(sel); else await p.click(sel); await idle(p); await p.waitForTimeout(450); };
     let f = await fits(p, '#title .card, #title > *'); if (f) bad(`title: ${f}`); await shot('title');
+    if (touch) { const t = await reading(p); if (t.small.length) bad(`title: text under 11px is hard to read on a phone: ${t.small.slice(0, 4).join(', ')}`); if (t.words > 80) bad(`title: ${t.words} words on screen; keep the title short and move rules to the info card`); }
     await p.evaluate(`${H}.saved && (${H}.saved.lessons = [1,1,1,1,1,1,1,1])`);
     if (!touch) { await p.keyboard.press('Enter'); await idle(p); await p.waitForTimeout(450); } else await press('#play');
     // games with a level list go title -> map; endless games go straight to play
@@ -49,6 +64,7 @@ try {
       if ((await p.evaluate(`${H}.state`)) !== 'play') bad('first level did not start');
     }
     const o = await hudOverlap(p); if (o.length) bad(`HUD items overlap: ${o.join(', ')}`); await shot('play');
+    if (touch) { await p.waitForTimeout(1500); const t = await reading(p); if (t.big.length) bad(`HUD text over 20px (aim for 11-16px; mark meant-to-be-big numbers data-qa-big): ${t.big.slice(0, 4).join(', ')}`); if (t.small.length) bad(`text under 11px during play: ${t.small.slice(0, 4).join(', ')}`); if (t.words > 30) bad(`${t.words} words on screen during play; show, don't tell (icons, short labels)`); if (label === '390x844') console.log(`  reading during play: ${t.words} words, largest HUD text ${t.big[0] ?? 'ok'}`); }
     for (const [open, close, id] of [['#bPause', '#resume', 'pause'], ['#bInfo', '#iClose', 'info']]) { if (!(await p.$(open))) continue; await press(open); f = await fits(p, `#${id}`); if (f) bad(`${id} card: ${f}`); const v = await visible(p); if (v.length !== 1) bad(`${id} shows together with ${v}`); if (touch && (await p.evaluate(() => [...document.querySelectorAll('.pad, .pad *')].some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && getComputedStyle(e).visibility !== 'hidden' && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e; })))) bad(`touch pads can still be pressed while the ${id} card is open`); await press(close); }
     console.log(`${label.padEnd(16)} ${problems.filter((x) => x.startsWith(label + ':')).length ? 'PROBLEMS' : 'ok'}${touch ? `   full screen ${await p.evaluate('!!document.fullscreenElement')}` : ''}`);
     if (has('--icons') && label === 'desktop') { const ok = await p.evaluate(`typeof ${H}.icon === 'function'`); if (ok && dir) for (const n of [192, 512]) writeFileSync(path.join(path.resolve(dir), 'public', `icon-${n}.png`), Buffer.from((await p.evaluate((k) => window[k[0]].icon(k[1]).toDataURL('image/png'), [hook, n])).split(',')[1], 'base64')); console.log(!ok ? 'no icon() on the hook, icons skipped' : dir ? 'icons written to public/' : 'icons skipped: pass --dir <game folder> to save them'); }

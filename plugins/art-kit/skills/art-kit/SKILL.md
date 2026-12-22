@@ -10,14 +10,17 @@ images, it never runs 3D. Each sprite is rendered once from a model built in cod
 cropped, and saved with where its base sits, so the game can stand it on a spot at the right size.
 
 Fits: 2D games whose look is smooth and cartoon-real (props, food, people, vehicles, floors and walls). Does not fit:
-pixel art, hand-painted or anime styles (the renders clash), or a 3D game (use real models there; the materials and
-lighting in `engine/src/lib/mat.ts` and `engine/src/studio.ts` are still a good reference for three.js games).
+pixel art, hand-painted or anime styles (the renders clash), or a 3D game (use the three-polish skill there).
 
 Paths below: `${CLAUDE_PLUGIN_ROOT}/skills/art-kit` is this skill (scripts, examples, references) and
 `${CLAUDE_PLUGIN_DATA}` is the kit's home, where the engine runs and the downloads live (kept across updates). Outside
 Claude Code's plugins, use any folder as the home (default `~/.art-kit`).
 
 ## 1. Set up (once per machine; quick to run again)
+
+If the project already has its own copy of the kit (an `art-kit/` folder with `tools/bake.mjs` and recipes in
+`art-kit/src/games/`), use that copy instead: its README has the commands (`node art-kit/tools/bake.mjs <game>`)
+and its recipes import with relative paths. Everything else here (planning, modelling rules, checks, loaders) applies.
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/skills/art-kit/scripts/setup.mjs" --home "${CLAUDE_PLUGIN_DATA}"

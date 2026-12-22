@@ -115,10 +115,14 @@ Read [references/course-world.md](references/course-world.md) before changing th
 
 ## Check it
 
+Hold the game to `references/game-feel.md` (moving within 3 s of Play, a few words on screen at a time, 11-16 px HUD
+text on phones, steering that answers within a frame, juice on every hit and pickup).
+
 1. `npm test` (17 tests: fairness, first ride, idling loses, beginner < normal < expert, illusions, gates, barriers,
    determinism, in both control modes, plus lanes geometry), then `npm run robot -- 30 8000 steer` and
    `... lanes` (aim: beginner ~1 km, normal a few km, expert far, oracle never hurt).
 2. `npm run dev`, then `node tools/shots.mjs --url http://localhost:<port>/ --out shots --at 15,45` and per gate
    `--gate fork --at -8,-2`. Open the images; judge every gate from far and near.
-3. `node <browser-game-qa>/scripts/qa.mjs --dir . --icons --cover`, then `node tools/fps.mjs <url>`.
+3. `node <browser-game-qa>/scripts/qa.mjs --dir . --icons --cover`, then `node tools/fps.mjs <url>`. For draw calls,
+   triangles, texture memory and download against a phone budget, use the three-polish skill's `probe.mjs`.
 4. `npm run build`. Report what was tested and what was not (real phones, sound, long sessions) and the download size.

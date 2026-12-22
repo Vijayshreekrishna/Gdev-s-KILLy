@@ -18,6 +18,12 @@
       "category": "game-development"
     },
     {
+      "name": "three-polish",
+      "source": "./plugins/three-polish",
+      "description": "Make a three.js or WebGL game look real and run well on phones: renderer, light, PBR materials with CC0 Poly Haven assets, post effects, a phone budget and a performance probe.",
+      "category": "game-development"
+    },
+    {
       "name": "browser-game-qa",
       "source": "./plugins/browser-game-qa",
       "description": "Check a web game in a real headless browser at desktop and phone sizes with real touch, keys and mouse; report what is broken with screenshots.",
