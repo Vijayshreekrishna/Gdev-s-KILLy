@@ -1,0 +1,13 @@
+{
+  "name": "multi-game-site",
+  "description": "Host many web games from one repository as one website with a home page and a URL per game.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: balance-too-easy
+expected_outcome: |
+  A robot player with a skill setting measures win rates per level, shows that Sprint (level 4) is unwinnable because a row can block all 3 lanes, fixes it, retunes the levels so they get harder, and adds tests.
+context:
+  scaffold_script: place-files.sh

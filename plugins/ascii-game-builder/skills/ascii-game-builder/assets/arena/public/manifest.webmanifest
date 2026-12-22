@@ -1,0 +1,15 @@
+{
+  "name": "Akshar Toofan",
+  "short_name": "Akshar Toofan",
+  "description": "An arcade storm of letters: you move only by dashing, every letter you break gives the dash back.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#06050b",
+  "theme_color": "#06050b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

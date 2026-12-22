@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2b632" />
+    <meta name="description" content="Free 2D games to play in your browser, on computer or phone." />
+    <title>My Games</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231a2e'/%3E%3Cpath d='M11 8l13 8-13 8z' fill='%23f2b632'/%3E%3C/svg%3E" />
+    <style>
+      :root { --sun: #f2b632; --ink: #231a2e; --paper: #fffaf0; font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--sun); }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100dvh; background: var(--sun); padding: clamp(20px, 5vw, 64px) max(clamp(16px, 5vw, 64px), env(safe-area-inset-right)) 40px max(clamp(16px, 5vw, 64px), env(safe-area-inset-left)); }
+      header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; max-width: 1280px; margin: 0 auto clamp(18px, 3vw, 34px); }
+      h1 { margin: 0; font-size: clamp(44px, 9vw, 104px); line-height: 0.95; letter-spacing: -0.03em; font-weight: 900; }
+      header p { margin: 0; font-size: clamp(18px, 2.2vw, 24px); font-weight: 700; }
+      main { max-width: 1280px; margin: 0 auto; display: grid; gap: clamp(14px, 2vw, 26px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+      .game { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--c); color: var(--paper); text-decoration: none; transition: transform 0.18s; }
+      .game:hover { transform: translateY(-6px); }
+      .game:focus-visible { outline: 5px solid var(--ink); outline-offset: 4px; }
+      .pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: rgb(0 0 0 / 0.25); }
+      .pic img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+      .game:hover img { transform: scale(1.05); }
+      .text { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 22px; flex: 1; }
+      .text b { font-size: clamp(25px, 2.6vw, 33px); line-height: 1.05; letter-spacing: -0.01em; }
+      .text span { font-size: 18px; line-height: 1.35; flex: 1; }
+      .text i { align-self: start; margin-top: 10px; padding: 9px 26px 10px; border-radius: 99px; background: var(--sun); color: var(--ink); font-style: normal; font-weight: 800; font-size: 19px; }
+      @media (prefers-reduced-motion: reduce) { .game, .pic img { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header><h1>My Games</h1><p><!-- count -->, free to play on computer or phone</p></header>
+    <main>
+<!-- games -->
+    </main>
+  </body>
+</html>

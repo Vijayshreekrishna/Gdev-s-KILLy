@@ -1,0 +1,63 @@
+{
+  "name": "game-dev-skills",
+  "owner": {
+    "name": "game-dev-skills"
+  },
+  "description": "Skills for building, testing, balancing and polishing browser games with Claude Code.",
+  "plugins": [
+    {
+      "name": "pixi-game-builder",
+      "source": "./plugins/pixi-game-builder",
+      "description": "Build a complete, original 2D browser game with PixiJS and TypeScript for phone and PC: rules engine, robot player, levels, tutorials, sound, tests.",
+      "category": "game-development"
+    },
+    {
+      "name": "art-kit",
+      "source": "./plugins/art-kit",
+      "description": "Bake 3D models into lit, shaded sprites for 2D games (props, people, vehicles, photo textures), loaded in canvas 2D or PixiJS.",
+      "category": "game-development"
+    },
+    {
+      "name": "browser-game-qa",
+      "source": "./plugins/browser-game-qa",
+      "description": "Check a web game in a real headless browser at desktop and phone sizes with real touch, keys and mouse; report what is broken with screenshots.",
+      "category": "game-development"
+    },
+    {
+      "name": "game-balance-robots",
+      "source": "./plugins/game-balance-robots",
+      "description": "Robot players and planners that prove every level can be won and set difficulty from measured win rates.",
+      "category": "game-development"
+    },
+    {
+      "name": "game-progression",
+      "source": "./plugins/game-progression",
+      "description": "Design and measure difficulty curves and player hooks: daily challenges, streaks, unlocks, star thresholds.",
+      "category": "game-development"
+    },
+    {
+      "name": "ascii-game-builder",
+      "source": "./plugins/ascii-game-builder",
+      "description": "Build a 2D game drawn in characters (ASCII/text mode), grid or arena, with swappable looks and music packs.",
+      "category": "game-development"
+    },
+    {
+      "name": "endless-runner",
+      "source": "./plugins/endless-runner",
+      "description": "Build an original endless 3D game in three.js (runner, ride, drive, glide) that plays well on phones and PC.",
+      "category": "game-development"
+    },
+    {
+      "name": "multi-game-site",
+      "source": "./plugins/multi-game-site",
+      "description": "Host many web games from one repository as one website with a home page and a URL per game.",
+      "category": "game-development"
+    },
+    {
+      "name": "session-cost-report",
+      "source": "./plugins/session-cost-report",
+      "description": "Count the API requests, tokens and dollars a piece of Claude Code work used, from the session transcript.",
+      "category": "game-development"
+    }
+  ]
+}

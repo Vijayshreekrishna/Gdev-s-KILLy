@@ -1,0 +1,13 @@
+{
+  "name": "session-cost-report",
+  "description": "Count the API requests, tokens and dollars a piece of Claude Code work used, from the session transcript.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

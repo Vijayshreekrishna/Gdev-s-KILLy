@@ -1,0 +1,13 @@
+{
+  "name": "ascii-game-builder",
+  "description": "Build a 2D game drawn in characters (ASCII/text mode), grid or arena, with swappable looks and music packs.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

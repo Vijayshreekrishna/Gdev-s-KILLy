@@ -1,0 +1,13 @@
+{
+  "name": "pixi-game-builder",
+  "description": "Build a complete, original 2D browser game with PixiJS and TypeScript for phone and PC: rules engine, robot player, levels, tutorials, sound, tests.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#06050b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="An arcade storm of letters. You are the @ and you move only by dashing: every letter your dash breaks gives the dash back, so one good line chains into the next. Endless waves, word bosses and a daily storm." />
+    <title>Akshar Toofan</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">II</button>
+        <span class="chip grow" id="hScore"><b id="hPts">0</b><small id="hBest"></small></span>
+        <span class="chip" id="hWave"></span>
+        <span class="chip" id="hHp" aria-label="Hearts"></span>
+        <span class="chip" id="hDash" aria-label="Dashes"></span>
+        <button type="button" class="hb" id="bHelp" aria-label="How to play">?</button>
+      </div>
+      <div id="foot"><div id="tip" hidden></div><p id="keys"></p></div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen">
+      <div class="card">
+        <p class="eyebrow">an arcade storm of letters</p>
+        <h1 id="logo" aria-label="Akshar Toofan">AKSHAR <span class="g">TOOFAN</span></h1>
+        <p class="lede">You are the <b>@</b>. You move only by <b>dashing</b>, and every letter your dash breaks gives the dash back. Draw one good line through the storm and it chains into the next.</p>
+        <button type="button" class="big" id="bPlay">Play<small id="bestLine"></small></button>
+        <div class="row"><button type="button" class="mode" id="bDaily">Daily storm<small id="dLine"></small></button><button type="button" class="mode" id="bGuide">How to play<small>@ o x y % S H</small></button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="tKeys"></p>
+      </div>
+    </main>
+
+    <main id="help" class="screen" hidden>
+      <div class="card wide">
+        <h2>How to play</h2>
+        <div id="how"></div>
+        <div id="legend"></div>
+        <div class="row"><button type="button" class="tog" id="hBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pHelp">How to play</button><button type="button" class="tog" id="pRestart">Restart</button><button type="button" class="tog" id="pMenu">Menu</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+      </div>
+    </div>
+
+    <div id="over" class="pop" hidden>
+      <div class="card">
+        <h2 id="oHead">Blown away</h2>
+        <p class="score" id="oScore"></p>
+        <ul class="stats" id="oStats"></ul>
+        <p class="sub" id="oText"></p>
+        <button type="button" class="big" id="oAgain">Again</button>
+        <div class="row"><button type="button" class="tog" id="oMenu">Menu</button></div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: qa-phone-layout
+expected_outcome: |
+  The game is opened in a real browser at desktop and several phone sizes; two bugs are found and fixed: the Back button on the level list does not return to the title screen, and on narrow phones the goal box overlaps the pause and info buttons.
+context:
+  scaffold_script: place-files.sh

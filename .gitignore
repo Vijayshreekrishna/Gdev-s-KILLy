@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# art kit: the engine runs from its home folder, never from here
+plugins/art-kit/skills/art-kit/engine/node_modules/
+public/assets/
+peek/
+shots/
+*.log
+.DS_Store
+Thumbs.db

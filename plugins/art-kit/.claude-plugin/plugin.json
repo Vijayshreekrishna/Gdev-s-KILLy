@@ -1,0 +1,13 @@
+{
+  "name": "art-kit",
+  "description": "Bake 3D models into lit, shaded sprites for 2D games (props, people, vehicles, photo textures), loaded in canvas 2D or PixiJS.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

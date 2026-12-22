@@ -1,0 +1,13 @@
+{
+  "name": "endless-runner",
+  "description": "Build an original endless 3D game in three.js (runner, ride, drive, glide) that plays well on phones and PC.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

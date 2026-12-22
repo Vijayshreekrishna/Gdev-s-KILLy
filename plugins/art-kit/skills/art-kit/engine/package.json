@@ -1,0 +1,16 @@
+{
+  "name": "art-kit-engine",
+  "private": true,
+  "type": "module",
+  "description": "Bakes 3D models into lit sprites for 2D games. Installed by scripts/setup.mjs into the art kit's home.",
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "three": "^0.187.0",
+    "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}

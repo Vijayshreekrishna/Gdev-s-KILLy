@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cost-report
+expected_outcome: |
+  Reports 29 requests and about $10.30 for that stretch of the session, with the price basis stated.

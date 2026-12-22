@@ -1,0 +1,14 @@
+# Netlify builds every game folder and the home page. New games need no change here.
+[build]
+  command = "npm run build"
+  publish = "site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+
+# When a game folder is renamed, keep old links working:
+# [[redirects]]
+#   from = "/old-name/*"
+#   to = "/new-name/:splat"
+#   status = 301

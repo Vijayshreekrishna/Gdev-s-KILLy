@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#22324a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Lantern Catch</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud" hidden>
+      <div id="goal" class="chip"><b id="hGoal"></b><span id="hHearts"></span></div>
+      <div class="tools"><button type="button" id="bInfo" aria-label="Level info">i</button><button type="button" class="small" id="bPause" aria-label="Pause">&#10073;&#10073;</button></div>
+      <div id="tasks" hidden><b id="tkT"></b><ol id="tkL"></ol><button type="button" id="tkSkip">Skip</button></div>
+      <div id="call"></div>
+      <button type="button" class="pad" id="pL" aria-label="Left">&#9664;</button>
+      <button type="button" class="pad" id="pR" aria-label="Right">&#9654;</button>
+      <div id="keys"></div>
+    </div>
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen" hidden>
+      <div class="card big-card"><h1>Lantern<br />Test</h1>
+        <p>One line that sells the game.</p>
+        <button type="button" class="big" id="play">Play</button>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="how" id="how"></p></div>
+    </main>
+    <main id="map" class="screen" hidden>
+      <div class="card wide"><header><button type="button" class="tog" id="mapBack">Back</button><h2>Pick a level</h2><span id="total"></span></header><div class="worlds" id="worlds"></div></div>
+    </main>
+    <div id="pause" class="pop" hidden><h2>Paused</h2><button type="button" class="big" id="resume">Keep going</button><div class="row"><button type="button" class="tog" id="pRetry">Restart</button><button type="button" class="tog" id="pMap">Levels</button></div></div>
+    <div id="info" class="pop" hidden><h2 id="iT"></h2><p id="iGoal"></p><ul id="iList"></ul><button type="button" class="big" id="iClose">Back</button></div>
+    <div id="win" class="pop" hidden><h2 id="wT"></h2><div class="starline" id="wS"></div><p id="wP"></p><button type="button" class="big" id="next"></button><div class="row"><button type="button" class="tog" id="wRetry">Again</button><button type="button" class="tog" id="wMap">Levels</button></div></div>
+    <div id="wipe" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

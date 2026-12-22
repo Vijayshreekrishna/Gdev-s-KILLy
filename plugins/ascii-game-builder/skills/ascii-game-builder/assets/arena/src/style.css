@@ -1,0 +1,58 @@
+/* Monospace everywhere, a glowing main colour and a second pop colour, frames drawn as dashed lines.
+   Every colour is a variable set from src/look.ts by applyLook(); faded colours use color-mix(), never rgba numbers. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root { --mono: monospace; --bg: #06050b; --panel: #0c0914; --ink: #ffe9c4; --soft: #d8c8e0; --mute: #8a83a8; --glow: #ffb040; --pop: #ff4ad8; --hint: #4affd8; --hero: #fff3c4; --warn: #ff5050; --gold: #ffd23a; --pink: #ff6a8a; --lime: #6dff8a; --red: #ff5f52; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 500 15px/1.4 var(--mono); touch-action: none; user-select: none; -webkit-user-select: none; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible { outline: 2px solid var(--hint); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.screen, .pop { position: fixed; inset: 0; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); z-index: 5; }
+.screen { background: color-mix(in srgb, var(--bg) 30%, transparent); }
+.pop { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+.card { position: relative; width: min(28rem, 100%); max-height: 100%; overflow-y: auto; background: color-mix(in srgb, var(--panel) 95%, transparent); border: 1px solid color-mix(in srgb, var(--pop) 50%, transparent); border-radius: 6px; padding: 24px 20px 16px; text-align: center; box-shadow: 0 0 40px color-mix(in srgb, var(--pop) 14%, transparent), 0 20px 50px rgba(0, 0, 0, 0.7); }
+.card::before { content: ''; position: absolute; inset: 6px; border: 2px dashed color-mix(in srgb, var(--glow) 30%, transparent); border-radius: 3px; pointer-events: none; }
+.card.wide { width: min(42rem, 100%); }
+.eyebrow { margin: 0; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; font-size: 11px; color: var(--hint); }
+h1 { margin: 6px 0 10px; font: 800 clamp(26px, 8vw, 44px)/1 var(--mono); letter-spacing: 0.05em; color: var(--glow); text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 60%, transparent), 0 0 2px var(--hero); white-space: nowrap; }
+h1 .g { color: var(--pop); text-shadow: 0 0 14px color-mix(in srgb, var(--pop) 75%, transparent); } h1 .j { color: var(--hero); }
+h2 { margin: 0 0 8px; font-size: 26px; color: var(--glow); text-shadow: 0 0 12px color-mix(in srgb, var(--glow) 45%, transparent); }
+.lede { margin: 0 0 16px; color: var(--soft); font-size: 14px; } .lede b { color: var(--hint); }
+.sub { margin: 4px 0 10px; color: var(--soft); font-size: 13px; }
+.big { display: grid; width: min(17rem, 100%); margin: 8px auto 0; background: linear-gradient(color-mix(in srgb, var(--glow) 22%, var(--bg)), color-mix(in srgb, var(--glow) 11%, var(--bg))); color: var(--glow); font-size: 22px; font-weight: 800; padding: 6px 18px; border-radius: 4px; border: 1px solid var(--glow); box-shadow: 0 0 18px color-mix(in srgb, var(--glow) 25%, transparent), inset 0 0 12px color-mix(in srgb, var(--glow) 12%, transparent); }
+.big small, .mode small { font-size: 11px; font-weight: 500; color: color-mix(in srgb, var(--soft) 85%, var(--bg)); }
+.big:active, .mode:active, .tog:active { transform: translateY(2px); }
+.row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.mode { display: grid; flex: 1; max-width: 13rem; padding: 6px 10px; border-radius: 4px; font-size: 16px; font-weight: 700; background: color-mix(in srgb, var(--pop) 7%, transparent); color: color-mix(in srgb, var(--pop) 70%, white); border: 1px solid color-mix(in srgb, var(--pop) 55%, transparent); }
+.tog { background: color-mix(in srgb, var(--glow) 8%, transparent); padding: 8px 14px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--glow) 45%, transparent); min-height: 44px; }
+.keys { margin: 10px 0 0; font-size: 11px; opacity: 0.55; }
+.score { font-size: 46px; margin: 0; color: var(--hero); font-weight: 800; text-shadow: 0 0 16px color-mix(in srgb, var(--glow) 50%, transparent); line-height: 1.1; }
+.stats { list-style: none; padding: 0; margin: 8px auto 2px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; font-size: 13px; text-align: left; max-width: 20rem; color: var(--soft); } .stats b { color: var(--ink); float: right; } .stats .new { grid-column: 1 / -1; text-align: center; color: var(--hint); font-weight: 700; }
+#how { text-align: left; font-size: 13px; color: var(--soft); margin: 0 0 6px; } #how p { margin: 4px 0; } #how b { color: var(--hint); }
+#legend { text-align: left; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2px 14px; font-size: 13px; margin: 6px 0; }
+#legend .lg { display: flex; gap: 10px; align-items: baseline; padding: 2px 0; } #legend .lg b { width: 1.3em; text-align: center; font-size: 19px; flex: none; text-shadow: 0 0 8px currentColor; } #legend .lg span { color: var(--soft); } #legend .lg em { font-style: normal; color: var(--ink); }
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+#hud button { pointer-events: auto; }
+#top { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 6px; align-items: center; padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left)); max-width: 760px; margin: 0 auto; }
+.hb { width: 44px; height: 44px; border-radius: 4px; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--glow); font-weight: 800; font-size: 16px; flex: none; color: var(--glow); }
+.chip { background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid color-mix(in srgb, var(--glow) 40%, transparent); border-radius: 4px; padding: 2px 10px; min-height: 44px; display: flex; gap: 6px; align-items: center; justify-content: center; white-space: nowrap; }
+.chip.grow { flex: 1; min-width: 0; justify-content: flex-start; }
+.chip b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; } .chip small { font-size: 11px; opacity: 0.6; overflow: hidden; text-overflow: ellipsis; }
+#hHp { color: var(--pink); font-size: 18px; letter-spacing: 0.05em; } #hHp i { font-style: normal; color: color-mix(in srgb, var(--pink) 25%, var(--bg)); } #hHp.low { border-color: var(--warn); animation: pulse 0.9s infinite; }
+#hDash { color: color-mix(in srgb, var(--glow) 50%, var(--hero)); font-weight: 800; font-size: 17px; position: relative; overflow: hidden; } #hDash i { font-style: normal; color: color-mix(in srgb, var(--glow) 30%, var(--bg)); } #hDash .re { position: absolute; left: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--glow) 50%, var(--hero)); opacity: 0.7; }
+#hWave b { color: var(--pop); }
+@keyframes pulse { 50% { box-shadow: 0 0 14px color-mix(in srgb, var(--warn) 60%, transparent); } }
+#foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 10px max(6px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 4px; }
+#tip { max-width: min(560px, 100%); text-align: center; background: color-mix(in srgb, var(--hint) 20%, var(--bg)); color: color-mix(in srgb, var(--hint) 12%, white); padding: 7px 14px; border-radius: 4px; border: 1px solid var(--hint); font-size: 14px; box-shadow: 0 0 18px color-mix(in srgb, var(--hint) 20%, transparent); }
+#tip b { color: var(--gold); }
+#keys { margin: 0; font-size: 11px; opacity: 0.5; min-height: 1em; }
+body.touch #keys { display: none; }
+@media (max-width: 440px) { .chip { padding: 2px 6px; } .chip b { font-size: 15px; } #hHp, #hDash { font-size: 14px; } .hb { width: 40px; height: 40px; } #top { gap: 4px; } #hBest { display: none; } }
+@media (max-height: 520px) { .card { padding: 14px 16px 10px; } h1 { font-size: 32px; margin-bottom: 6px; } .lede { font-size: 12px; margin-bottom: 8px; } .big { font-size: 18px; padding: 3px 14px; } .row { margin-top: 6px; } #tip { font-size: 12px; padding: 5px 10px; } }
+/* wide and short screens: the top bar becomes a column at the left so the arena gets the full height */
+@media (min-aspect-ratio: 3/2) and (max-height: 620px) {
+  #top { flex-direction: column; align-items: stretch; width: 150px; right: auto; bottom: 0; margin: 0; padding-right: 0; }
+  #top .chip.grow { flex: none; } #top .hb { width: 100%; }
+  #foot { left: auto; width: 200px; right: 0; padding-right: max(6px, env(safe-area-inset-right)); } #tip { font-size: 12px; }
+}

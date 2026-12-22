@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: builder-new-game
+expected_outcome: |
+  A kite-game folder with a working Vite + TypeScript PixiJS game: 6 levels in 2 worlds, PC and touch controls, tests that pass, and a build that passes.

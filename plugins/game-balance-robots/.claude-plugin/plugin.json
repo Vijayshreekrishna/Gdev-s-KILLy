@@ -1,0 +1,13 @@
+{
+  "name": "game-balance-robots",
+  "description": "Robot players and planners that prove every level can be won and set difficulty from measured win rates.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

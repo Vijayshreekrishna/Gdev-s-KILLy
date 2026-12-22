@@ -1,0 +1,13 @@
+{
+  "name": "game-progression",
+  "description": "Design and measure difficulty curves and player hooks: daily challenges, streaks, unlocks, star thresholds.",
+  "author": {
+    "name": "game-dev-skills"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "games",
+    "gamedev",
+    "skills"
+  ]
+}

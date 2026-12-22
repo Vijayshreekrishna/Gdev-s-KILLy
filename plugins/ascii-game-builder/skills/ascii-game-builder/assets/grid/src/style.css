@@ -1,0 +1,68 @@
+/* Monospace everywhere, a glowing main colour, borders drawn as dashed lines like ASCII frames.
+   Every colour is a variable set from src/look.ts by applyLook(), so a new look restyles the page too.
+   Faded colours are made with color-mix(), never written as rgba numbers. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root { --mono: monospace; --bg: #05070b; --panel: #0a0d14; --ink: #ffe9c4; --soft: #d8c8b0; --mute: #8a93a8; --glow: #ffb040; --pop: #4affd8; --hint: #4affd8; --hero: #fff3c4; --warn: #ff5050; --gold: #ffd23a; --pink: #ff6a9a; --lime: #5fdc6a; --red: #ff5050; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font: 500 15px/1.4 var(--mono); touch-action: none; user-select: none; -webkit-user-select: none; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button { font: inherit; cursor: pointer; border: 0; color: inherit; }
+button:focus-visible { outline: 2px solid var(--hint); outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: default; }
+[hidden] { display: none !important; }
+.screen, .pop { position: fixed; inset: 0; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); z-index: 5; }
+.screen { background: color-mix(in srgb, var(--bg) 35%, transparent); }
+.pop { background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.card { position: relative; width: min(28rem, 100%); max-height: 100%; overflow-y: auto; background: color-mix(in srgb, var(--panel) 94%, transparent); border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent); border-radius: 6px; padding: 24px 20px 16px; text-align: center; box-shadow: 0 0 40px color-mix(in srgb, var(--glow) 12%, transparent), 0 20px 50px rgba(0, 0, 0, 0.7); }
+.card::before { content: ''; position: absolute; inset: 6px; border: 2px dashed color-mix(in srgb, var(--glow) 30%, transparent); border-radius: 3px; pointer-events: none; }
+.card.wide { width: min(40rem, 100%); }
+.eyebrow { margin: 0; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; font-size: 11px; color: var(--hint); }
+h1 { margin: 6px 0 10px; font: 800 clamp(34px, 10vw, 56px)/1 var(--mono); letter-spacing: 0.06em; color: var(--glow); text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 60%, transparent), 0 0 2px var(--hero); white-space: nowrap; }
+h1 .g { color: var(--pop); text-shadow: 0 0 12px color-mix(in srgb, var(--pop) 70%, transparent); }
+h2 { margin: 0 0 8px; font-size: 26px; color: var(--glow); text-shadow: 0 0 12px color-mix(in srgb, var(--glow) 45%, transparent); }
+.lede { margin: 0 0 16px; color: var(--soft); font-size: 14px; } .lede b { color: var(--pop); }
+.sub { margin: 0 0 10px; color: var(--soft); font-size: 14px; }
+.big { display: grid; width: min(17rem, 100%); margin: 8px auto 0; background: linear-gradient(color-mix(in srgb, var(--glow) 22%, var(--bg)), color-mix(in srgb, var(--glow) 11%, var(--bg))); color: var(--glow); font-size: 22px; font-weight: 800; padding: 6px 18px; border-radius: 4px; border: 1px solid var(--glow); box-shadow: 0 0 18px color-mix(in srgb, var(--glow) 25%, transparent), inset 0 0 12px color-mix(in srgb, var(--glow) 12%, transparent); }
+.big small, .mode small { font-size: 11px; font-weight: 500; color: color-mix(in srgb, var(--soft) 85%, var(--bg)); }
+.big:active, .mode:active, .tog:active { transform: translateY(2px); }
+.row { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.mode { display: grid; flex: 1; max-width: 13rem; padding: 6px 10px; border-radius: 4px; font-size: 16px; font-weight: 700; background: color-mix(in srgb, var(--pop) 7%, transparent); color: var(--pop); border: 1px solid color-mix(in srgb, var(--pop) 55%, transparent); }
+.tog { background: color-mix(in srgb, var(--glow) 8%, transparent); padding: 8px 14px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--glow) 45%, transparent); min-height: 44px; }
+.tog.warn { color: color-mix(in srgb, var(--warn) 70%, white); border-color: color-mix(in srgb, var(--warn) 50%, transparent); background: color-mix(in srgb, var(--warn) 6%, transparent); }
+.keys { margin: 10px 0 0; font-size: 11px; opacity: 0.55; }
+.score { font-size: 46px; margin: 0; color: var(--hero); font-weight: 800; text-shadow: 0 0 16px color-mix(in srgb, var(--glow) 50%, transparent); line-height: 1.1; }
+.tomb { margin: 6px auto 10px; font: 12px/1.2 var(--mono); color: var(--mute); text-align: left; display: inline-block; }
+#legend { text-align: left; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2px 14px; font-size: 13px; margin: 4px 0 6px; }
+#legend .lg { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; } #legend .lg b { width: 1.3em; text-align: center; font-size: 17px; flex: none; } #legend .lg span { color: var(--soft); } #legend .lg em { font-style: normal; color: var(--ink); }
+#legend h3 { grid-column: 1 / -1; margin: 8px 0 2px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hint); }
+
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+#hud button { pointer-events: auto; }
+#top { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 6px; align-items: center; padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left)); }
+.hb { width: 44px; height: 44px; border-radius: 4px; background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--glow); font-weight: 800; font-size: 16px; flex: none; color: var(--glow); }
+.chip { background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid color-mix(in srgb, var(--glow) 40%, transparent); border-radius: 4px; padding: 2px 10px; min-height: 44px; display: flex; gap: 6px; align-items: center; justify-content: center; white-space: nowrap; }
+.chip.grow { flex: 1; min-width: 0; }
+.chip b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; } .chip small { font-size: 11px; opacity: 0.7; }
+.hpbar { flex: 1; min-width: 30px; max-width: 220px; height: 10px; background: color-mix(in srgb, var(--warn) 14%, var(--bg)); border: 1px solid color-mix(in srgb, var(--warn) 35%, var(--bg)); border-radius: 2px; overflow: hidden; } .hpbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--warn), color-mix(in srgb, var(--warn) 60%, var(--gold))); }
+.chip.poison .hpbar i { background: linear-gradient(90deg, var(--lime), color-mix(in srgb, var(--lime) 50%, white)); } .chip.lowhp { border-color: var(--warn); animation: pulse 0.9s infinite; }
+.chip.lowoil { border-color: var(--glow); color: color-mix(in srgb, var(--glow) 70%, white); animation: pulse 1.2s infinite; } .chip.dark { border-color: var(--mute); color: color-mix(in srgb, var(--mute) 60%, white); }
+@keyframes pulse { 50% { box-shadow: 0 0 14px color-mix(in srgb, var(--warn) 60%, transparent); } }
+#panel { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 94%, transparent) 14px); pointer-events: none; }
+#log { font-size: 13px; line-height: 1.35; min-height: calc(3 * 1.35em); color: var(--mute); } #log div:last-child { color: var(--ink); }
+#stats { font-size: 12px; color: color-mix(in srgb, var(--glow) 45%, var(--soft)); margin: 3px 0 4px; }
+#bar { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; }
+#inv { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; min-height: 46px; align-content: flex-start; }
+.it { display: flex; gap: 5px; align-items: center; padding: 4px 9px; min-height: 46px; border-radius: 4px; background: color-mix(in srgb, var(--panel) 85%, var(--ink) 5%); border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); font-size: 13px; pointer-events: auto; }
+.it b { font-size: 19px; } .it i { font-style: normal; color: var(--gold); font-weight: 800; } .it kbd { font: 10px var(--mono); opacity: 0.5; }
+#acts { display: flex; gap: 5px; }
+.act { min-height: 46px; min-width: 64px; padding: 4px 12px; border-radius: 4px; background: color-mix(in srgb, var(--panel) 85%, var(--ink) 5%); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); font-weight: 700; pointer-events: auto; }
+.act.down { color: var(--gold); border-color: var(--gold); animation: pulse 1s infinite; }
+#tip { margin: 0 0 6px; text-align: center; background: color-mix(in srgb, var(--hint) 20%, var(--bg)); color: color-mix(in srgb, var(--hint) 12%, white); padding: 7px 12px; border-radius: 4px; border: 1px solid var(--hint); font-size: 13px; box-shadow: 0 0 18px color-mix(in srgb, var(--hint) 20%, transparent); }
+body.modal #hud { display: none; }
+@media (max-width: 420px) { .chip { padding: 2px 7px; } .chip b { font-size: 15px; } .hb { width: 40px; height: 40px; } #top { gap: 4px; } }
+/* wide screens: the bag and log sit in a column on the right */
+@media (min-aspect-ratio: 6/5) and (min-width: 640px) {
+  #panel { left: auto; top: 58px; width: min(330px, 36vw); background: color-mix(in srgb, var(--bg) 90%, transparent); border-left: 1px dashed color-mix(in srgb, var(--glow) 30%, transparent); display: flex; flex-direction: column; }
+  #log { min-height: 0; flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  #bar { flex-direction: column; } #acts .act { flex: 1; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 6/5) { #panel { top: 52px; } #log { font-size: 12px; } .it { min-height: 40px; } .act { min-height: 40px; } .card { padding: 14px 16px 10px; } h1 { font-size: 34px; margin-bottom: 6px; } .lede { font-size: 12px; margin-bottom: 8px; } .big { font-size: 18px; padding: 3px 14px; } .row { margin-top: 6px; } }

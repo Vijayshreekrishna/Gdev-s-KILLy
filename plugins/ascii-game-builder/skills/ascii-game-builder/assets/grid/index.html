@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#05070b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="A turn-based roguelike drawn entirely in letters. Carry your diya ten floors down an old stepwell, past bhoots made of letters, to the Jal Kalash. A new stepwell every run, and a daily one for everyone." />
+    <title>Akshar Gufa</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="top">
+        <button type="button" class="hb" id="bPause" aria-label="Pause">II</button>
+        <span class="chip" id="hFloor"></span>
+        <span class="chip grow" id="hHp"></span>
+        <span class="chip" id="hOil"></span>
+        <button type="button" class="hb" id="bHelp" aria-label="What is what">?</button>
+      </div>
+      <div id="panel">
+        <div id="tip" hidden></div>
+        <div id="log" aria-live="polite"></div>
+        <div id="stats"></div>
+        <div id="bar"><div id="inv"></div><div id="acts"><button type="button" class="act" id="bWait">wait</button><button type="button" class="act down" id="bDown" hidden>&gt; go down</button></div></div>
+      </div>
+    </div>
+
+    <!-- the site build adds an "All games" link inside main#title -->
+    <main id="title" class="screen">
+      <div class="card">
+        <p class="eyebrow">a roguelike in letters</p>
+        <h1 id="logo" aria-label="Akshar Gufa">AKSHAR GUFA</h1>
+        <p class="lede">Carry your diya ten floors down an old stepwell, past bhoots made of letters, to the <b>Jal Kalash</b>. Every run is a new stepwell. Fall, and you start again.</p>
+        <button type="button" class="big" id="bContinue" hidden>Continue<small id="cLine"></small></button>
+        <button type="button" class="big" id="bNew">New run<small id="bestLine"></small></button>
+        <div class="row"><button type="button" class="mode" id="bDaily">Daily stepwell<small id="dLine"></small></button><button type="button" class="mode" id="bGuide">What is what<small>@ # ! ? letters</small></button></div>
+        <div class="row"><button type="button" class="tog" id="tMusic"></button><button type="button" class="tog" id="tSfx"></button></div>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+
+    <main id="help" class="screen" hidden>
+      <div class="card wide">
+        <h2>What is what</h2>
+        <div id="legend"></div>
+        <div class="row"><button type="button" class="tog" id="hBack">&larr; Back</button></div>
+      </div>
+    </main>
+
+    <div id="pause" class="pop" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="big" id="pResume">Resume</button>
+        <div class="row"><button type="button" class="tog" id="pHelp">What is what</button><button type="button" class="tog" id="pMenu">Save and leave</button></div>
+        <div class="row"><button type="button" class="tog" id="pMusic"></button><button type="button" class="tog" id="pSfx"></button></div>
+        <div class="row"><button type="button" class="tog warn" id="pQuit">Give up this run</button></div>
+      </div>
+    </div>
+
+    <div id="over" class="pop" hidden>
+      <div class="card">
+        <h2 id="oHead">The dark takes you</h2>
+        <p class="score" id="oScore"></p>
+        <p class="sub" id="oText"></p>
+        <pre class="tomb" id="oTomb"></pre>
+        <button type="button" class="big" id="oNew">New run</button>
+        <div class="row"><button type="button" class="tog" id="oMenu">Menu</button></div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
