@@ -29,12 +29,12 @@ gh auth setup-git
 Then, inside Claude Code:
 
 ```
-/plugin marketplace add <owner>/game-dev-skills
+/plugin marketplace add Vijayshreekrishna/Gdev-s-KILLy
 /plugin install art-kit@game-dev-skills
 /plugin install pixi-game-builder@game-dev-skills
 ```
 
-Or from a terminal: `claude plugin marketplace add <owner>/game-dev-skills` and
+Or from a terminal: `claude plugin marketplace add Vijayshreekrishna/Gdev-s-KILLy` and
 `claude plugin install <plugin>@game-dev-skills` (add `--scope project` to share it with a project through its
 `.claude/settings.json`). `/plugin` with no arguments lists everything and lets you turn plugins on and off.
 
